@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { TasksPage } from '@/modules/tasks/tasks-page'
 import { DashboardPage } from '@/modules/dashboard/dashboard-page'
 import { AppLayout } from '@/app/layouts/app-layout'
 import { LoginPage } from '@/app/routes/login-page'
@@ -21,6 +22,8 @@ export default function App() {
                 element={
                   path === '/' ? (
                     <DashboardPage />
+                  ) : path === '/tasks' ? (
+                    <TasksPage />
                   ) : path === '/settings' ? (
                     <SettingsPage />
                   ) : (

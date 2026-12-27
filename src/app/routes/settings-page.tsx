@@ -2,8 +2,12 @@ import { Link } from 'react-router'
 import { navItems } from '@/components/navigation/nav-items'
 import { ThemeToggle } from '@/components/common/theme-toggle'
 import { Button } from '@/components/ui/button'
+import { useAuth } from '@/app/providers/auth-context'
+import { signOut } from '@/services/auth.service'
 
 export function SettingsPage() {
+  const { session } = useAuth()
+
   return (
     <section className="space-y-6">
       <h1 className="text-2xl font-semibold">Settings</h1>
@@ -24,6 +28,13 @@ export function SettingsPage() {
             </Button>
           ))}
         </div>
+      </div>
+      <div className="space-y-2">
+        <h2 className="font-medium">Akaun</h2>
+        <p className="text-sm text-muted-foreground">{session?.user.email}</p>
+        <Button variant="outline" onClick={() => signOut().catch(console.error)}>
+          Log keluar
+        </Button>
       </div>
     </section>
   )

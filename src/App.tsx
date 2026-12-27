@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { DashboardPage } from '@/modules/dashboard/dashboard-page'
 import { AppLayout } from '@/app/layouts/app-layout'
 import { LoginPage } from '@/app/routes/login-page'
 import { ProtectedRoute } from '@/app/routes/protected-route'
@@ -18,7 +19,13 @@ export default function App() {
                 key={path}
                 path={path}
                 element={
-                  path === '/settings' ? <SettingsPage /> : <PlaceholderPage title={label} />
+                  path === '/' ? (
+                    <DashboardPage />
+                  ) : path === '/settings' ? (
+                    <SettingsPage />
+                  ) : (
+                    <PlaceholderPage title={label} />
+                  )
                 }
               />
             ))}

@@ -1,11 +1,24 @@
-import { ThemeToggle } from '@/components/common/theme-toggle'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { AppLayout } from '@/app/layouts/app-layout'
+import { PlaceholderPage } from '@/app/routes/placeholder-page'
+import { SettingsPage } from '@/app/routes/settings-page'
+import { navItems } from '@/components/navigation/nav-items'
 
 export default function App() {
   return (
-    <main className="mx-auto max-w-lg space-y-4 px-4 py-16">
-      <h1 className="text-3xl font-semibold">TaskFlow</h1>
-      <p className="text-muted-foreground">Pilih tema untuk test.</p>
-      <ThemeToggle />
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          {navItems.map(({ path, label }) => (
+            <Route
+              key={path}
+              path={path}
+              element={path === '/settings' ? <SettingsPage /> : <PlaceholderPage title={label} />}
+            />
+          ))}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }

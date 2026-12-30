@@ -5,5 +5,5 @@ export const db = new Dexie('taskflow') as Dexie & {
   tasks: EntityTable<Task, 'id'>
 }
 
-// Hanya field yang di-index disenaraikan di sini
+// Only indexed fields are listed here
 db.version(1).stores({ tasks: 'id, user_id, parent_id, list_id' })

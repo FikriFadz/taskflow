@@ -21,7 +21,7 @@ export function LoginPage() {
     try {
       await signIn(String(form.get('email')), String(form.get('password')))
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login gagal. Cuba lagi.')
+      setError(err instanceof Error ? err.message : 'Sign in failed. Please try again.')
     } finally {
       setBusy(false)
     }
@@ -30,7 +30,7 @@ export function LoginPage() {
   return (
     <main className="flex min-h-dvh items-center justify-center p-4">
       <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4">
-        <h1 className="text-2xl font-semibold">Log masuk TaskFlow</h1>
+        <h1 className="text-2xl font-semibold">Sign in to TaskFlow</h1>
         <label className="block space-y-1 text-sm">
           <span>Email</span>
           <input name="email" type="email" autoComplete="email" required className={inputClass} />
@@ -41,7 +41,7 @@ export function LoginPage() {
         </label>
         {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
         <Button type="submit" className="w-full" disabled={busy}>
-          {busy ? 'Sedang log masuk…' : 'Log masuk'}
+          {busy ? 'Signing in…' : 'Sign in'}
         </Button>
       </form>
     </main>

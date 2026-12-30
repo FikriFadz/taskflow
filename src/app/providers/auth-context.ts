@@ -5,6 +5,6 @@ export const AuthContext = createContext<{ session: Session | null; loading: boo
 
 export function useAuth() {
   const context = useContext(AuthContext)
-  if (!context) throw new Error('useAuth mesti digunakan dalam AuthProvider')
+  if (!context) throw new Error('useAuth must be used inside AuthProvider')
   return context
 }

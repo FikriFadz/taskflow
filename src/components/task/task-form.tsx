@@ -23,7 +23,7 @@ export function TaskForm({ task, onClose, onError }: Props) {
         title,
         description: String(form.get('description')).trim(),
         priority: Number(form.get('priority')) as Priority,
-        // Jangan ubah nilai asal kalau tarikh tak disentuh
+        // Keep the original value if the date was not touched
         ...(due !== initialDue && { due_at: fromInputValue(due) }),
       })
       onClose()
@@ -39,7 +39,7 @@ export function TaskForm({ task, onClose, onError }: Props) {
       className="space-y-3 p-3"
     >
       <label className="block space-y-1 text-sm">
-        <span>Tajuk</span>
+        <span>Title</span>
         <input
           name="title"
           defaultValue={task.title}
@@ -79,9 +79,9 @@ export function TaskForm({ task, onClose, onError }: Props) {
         </label>
       </div>
       <div className="flex gap-2">
-        <Button type="submit">Simpan</Button>
+        <Button type="submit">Save</Button>
         <Button type="button" variant="ghost" onClick={onClose}>
-          Batal
+          Cancel
         </Button>
       </div>
     </form>

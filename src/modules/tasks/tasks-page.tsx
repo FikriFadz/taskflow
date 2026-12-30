@@ -8,13 +8,13 @@ import type { Task } from '@/types/task'
 
 export function TasksPage() {
   const userId = useAuth().session!.user.id
-  // Senarai dikemas kini sendiri bila data Dexie berubah
+  // The list updates itself when Dexie data changes
   const tasks = useLiveQuery(() => listTasks(userId), [userId])
   const [title, setTitle] = useState('')
   const [error, setError] = useState('')
 
   const onError = (err: unknown) =>
-    setError(err instanceof Error ? err.message : 'Gagal simpan. Cuba lagi.')
+    setError(err instanceof Error ? err.message : 'Could not save. Please try again.')
 
   async function add(event: FormEvent) {
     event.preventDefault()
@@ -28,13 +28,13 @@ export function TasksPage() {
     }
   }
 
-  const pending = tasks?.filter((t) => t.status === 'pending') ?? []
-  const completed = tasks?.filter((t) => t.status === 'completed') ?? []
+  const pending = tasks?.filter((t) => !t.parent_id && t.status === 'pending') ?? []
+  const completed = tasks?.filter((t) => !t.parent_id && t.status === 'completed') ?? []
 
   const list = (items: Task[]) => (
     <ul className="divide-y rounded-lg border bg-card">
       {items.map((task) => (
-        <TaskItem key={task.id} task={task} onError={onError} />
+        <TaskItem key={task.id} task={task} all={tasks ?? []} onError={onError} />
       ))}
     </ul>
   )
@@ -47,11 +47,11 @@ export function TasksPage() {
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          aria-label="Task baru"
-          placeholder="Apa nak buat?"
+          aria-label="New task"
+          placeholder="What needs doing?"
           className="h-10 min-w-0 flex-1 rounded-md border bg-card px-3"
         />
-        <Button type="submit">Tambah</Button>
+        <Button type="submit">Add</Button>
       </form>
 
       {error && (
@@ -61,17 +61,17 @@ export function TasksPage() {
       )}
 
       {!tasks ? (
-        <p className="text-muted-foreground">Memuatkan…</p>
+        <p className="text-muted-foreground">Loading…</p>
       ) : pending.length ? (
         list(pending)
       ) : (
-        <p className="text-muted-foreground">Tiada task pending. Tambah satu kat atas.</p>
+        <p className="text-muted-foreground">No pending tasks. Add one above.</p>
       )}
 
       {completed.length > 0 && (
         <details className="space-y-2">
           <summary className="cursor-pointer text-sm font-medium">
-            Siap ({completed.length})
+            Completed ({completed.length})
           </summary>
           {list(completed)}
         </details>

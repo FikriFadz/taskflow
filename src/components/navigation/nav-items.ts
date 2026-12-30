@@ -7,7 +7,7 @@ export type NavItem = {
   path: string
   label: string
   icon: LucideIcon
-  mobile?: boolean // muncul di bottom nav
+  mobile?: boolean // shown in bottom nav
 }
 
 export const navItems: NavItem[] = [

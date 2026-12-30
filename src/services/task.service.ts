@@ -28,7 +28,7 @@ export async function listTasks(userId: string): Promise<Task[]> {
 
 export async function createTask(input: NewTask): Promise<Task> {
   const title = input.title.trim()
-  if (!title) throw new Error('Tajuk task diperlukan')
+  if (!title) throw new Error('Task title is required')
 
   const now = new Date().toISOString()
   const task: Task = {
@@ -57,11 +57,11 @@ export async function createTask(input: NewTask): Promise<Task> {
 
 export async function updateTask(id: string, changes: TaskChanges): Promise<void> {
   if (changes.title !== undefined && !changes.title.trim()) {
-    throw new Error('Tajuk task diperlukan')
+    throw new Error('Task title is required')
   }
-  // version dinaikkan oleh sync (Phase 5) selepas server terima
+  // version is bumped by sync (Phase 5) after the server accepts
   const count = await db.tasks.update(id, { ...changes, updated_at: new Date().toISOString() })
-  if (!count) throw new Error('Task tidak dijumpai')
+  if (!count) throw new Error('Task not found')
 }
 
 export function setCompleted(id: string, done: boolean) {
@@ -71,7 +71,7 @@ export function setCompleted(id: string, done: boolean) {
   })
 }
 
-// Soft delete, termasuk semua subtask
+// Soft delete, including all subtasks
 export async function deleteTask(id: string): Promise<void> {
   await db.transaction('rw', db.tasks, async () => {
     const children = await db.tasks.where('parent_id').equals(id).toArray()

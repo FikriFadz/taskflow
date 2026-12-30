@@ -11,7 +11,7 @@ const options: { value: Theme; label: string; icon: typeof Sun }[] = [
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
   return (
-    <div role="group" aria-label="Tema" className="flex flex-wrap gap-2">
+    <div role="group" aria-label="Theme" className="flex flex-wrap gap-2">
       {options.map(({ value, label, icon: Icon }) => (
         <Button
           key={value}

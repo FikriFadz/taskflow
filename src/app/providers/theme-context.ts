@@ -9,6 +9,6 @@ export const ThemeContext = createContext<{
 
 export function useTheme() {
   const context = useContext(ThemeContext)
-  if (!context) throw new Error('useTheme mesti digunakan dalam ThemeProvider')
+  if (!context) throw new Error('useTheme must be used inside ThemeProvider')
   return context
 }

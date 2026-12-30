@@ -5,7 +5,7 @@ export async function signIn(email: string, password: string) {
   if (error) throw error
 }
 
-// scope 'local': logout peranti ini sahaja
+// scope 'local': sign out this device only
 export async function signOut() {
   const { error } = await supabase.auth.signOut({ scope: 'local' })
   if (error) throw error

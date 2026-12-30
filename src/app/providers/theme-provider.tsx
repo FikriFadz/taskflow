@@ -8,7 +8,7 @@ function readTheme(): Theme {
     const saved = localStorage.getItem(KEY)
     if (saved === 'light' || saved === 'dark') return saved
   } catch {
-    // storage disekat: ikut system
+    // storage blocked: follow system
   }
   return 'system'
 }
@@ -26,7 +26,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(KEY, theme)
     } catch {
-      // tak boleh simpan: tema kekal untuk sesi ini saja
+      // cannot save: theme lasts for this session only
     }
     media.addEventListener('change', apply)
     return () => media.removeEventListener('change', apply)

@@ -1,4 +1,4 @@
-// Simpan dalam UTC, papar dalam timezone peranti
+// Store in UTC, display in the device timezone
 export function toInputValue(iso: string | null) {
   if (!iso) return ''
   const date = new Date(iso)
@@ -11,7 +11,7 @@ export function fromInputValue(value: string) {
 }
 
 export function formatDue(iso: string) {
-  return new Intl.DateTimeFormat('ms-MY', { dateStyle: 'medium', timeStyle: 'short' }).format(
+  return new Intl.DateTimeFormat('en-MY', { dateStyle: 'medium', timeStyle: 'short' }).format(
     new Date(iso),
   )
 }

@@ -5,12 +5,12 @@ import { navItems } from '@/components/navigation/nav-items'
 import { Button } from '@/components/ui/button'
 import { getDisplayName } from '@/services/profile.service'
 
-// Phase 2 akan isi senarai ini dengan task sebenar
+// Phase 2 will fill these with real tasks
 const sections = [
-  { title: 'Overdue', empty: 'Tiada task tertunggak.' },
-  { title: 'Hari ini', empty: 'Tiada task untuk hari ini.' },
-  { title: 'Urgent dan high', empty: 'Tiada task penting.' },
-  { title: 'Akan datang', empty: 'Tiada task akan datang.' },
+  { title: 'Overdue', empty: 'No overdue tasks.' },
+  { title: 'Today', empty: 'No tasks for today.' },
+  { title: 'Urgent and high', empty: 'No important tasks.' },
+  { title: 'Upcoming', empty: 'No upcoming tasks.' },
 ]
 
 const shortcuts = navItems.filter((item) => ['/tasks', '/notes', '/calendar'].includes(item.path))
@@ -28,23 +28,23 @@ export function DashboardPage() {
   }, [userId])
 
   const [today] = useState(() =>
-    new Intl.DateTimeFormat('ms-MY', { dateStyle: 'full' }).format(new Date()),
+    new Intl.DateTimeFormat('en-MY', { dateStyle: 'full' }).format(new Date()),
   )
 
   return (
     <div className="max-w-4xl space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold">{name ? `Hai, ${name}` : 'Hai'}</h1>
+        <h1 className="text-2xl font-semibold">{name ? `Hi, ${name}` : 'Hi'}</h1>
         <p className="text-muted-foreground">{today}</p>
       </header>
 
       <div className="space-y-2">
-        <p className="text-sm">Siap hari ini: 0 daripada 0 task</p>
-        <progress value={0} max={1} aria-label="Progress hari ini" className="h-2 w-full" />
+        <p className="text-sm">Completed today: 0 of 0 tasks</p>
+        <progress value={0} max={1} aria-label="Today's progress" className="h-2 w-full" />
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Button disabled>Tambah task (Phase 2)</Button>
+        <Button disabled>Add task (Phase 2)</Button>
         {shortcuts.map(({ path, label, icon: Icon }) => (
           <Button key={path} variant="outline" asChild>
             <Link to={path}>

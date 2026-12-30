@@ -8,7 +8,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Event pertama (INITIAL_SESSION) memulangkan session yang tersimpan
+    // The first event (INITIAL_SESSION) returns the stored session
     const { data } = supabase.auth.onAuthStateChange((_event, next) => {
       setSession(next)
       setLoading(false)

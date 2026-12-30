@@ -31,7 +31,7 @@ create table public.tasks (
   deleted_at timestamptz,
   version integer not null default 1,
   unique (id, user_id),
-  -- list dan parent mesti milik user yang sama
+  -- list and parent must belong to the same user
   foreign key (list_id, user_id) references public.task_lists (id, user_id),
   foreign key (parent_id, user_id) references public.tasks (id, user_id)
     deferrable initially deferred
@@ -40,11 +40,11 @@ create table public.tasks (
 alter table public.task_lists enable row level security;
 alter table public.tasks enable row level security;
 
--- Tiada grant delete: kita guna soft delete (deleted_at)
+-- No delete grant: we use soft delete (deleted_at)
 revoke all on public.task_lists, public.tasks from anon, authenticated;
 grant select, insert, update on public.task_lists, public.tasks to authenticated;
 
-create policy "Row sendiri" on public.task_lists for all to authenticated
+create policy "Own rows" on public.task_lists for all to authenticated
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
-create policy "Row sendiri" on public.tasks for all to authenticated
+create policy "Own rows" on public.tasks for all to authenticated
   using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);

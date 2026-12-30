@@ -8,21 +8,21 @@ create table public.profiles (
 
 alter table public.profiles enable row level security;
 
--- Hanya user yang login boleh akses, dan hanya row sendiri
+-- Only signed-in users have access, and only to their own row
 revoke all on public.profiles from anon, authenticated;
 grant select on public.profiles to authenticated;
 grant update (display_name, avatar_url, timezone) on public.profiles to authenticated;
 
-create policy "Baca profile sendiri" on public.profiles
+create policy "Read own profile" on public.profiles
   for select to authenticated
   using ((select auth.uid()) = id);
 
-create policy "Kemas kini profile sendiri" on public.profiles
+create policy "Update own profile" on public.profiles
   for update to authenticated
   using ((select auth.uid()) = id)
   with check ((select auth.uid()) = id);
 
--- Profile dicipta automatik bila user baru didaftarkan
+-- Profile is created automatically when a new user is added
 create function public.handle_new_user()
 returns trigger
 language plpgsql

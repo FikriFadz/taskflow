@@ -12,12 +12,12 @@ export function SettingsPage() {
     <section className="space-y-6">
       <h1 className="text-2xl font-semibold">Settings</h1>
       <div className="space-y-2">
-        <h2 className="font-medium">Tema</h2>
+        <h2 className="font-medium">Theme</h2>
         <ThemeToggle />
       </div>
-      {/* Phone: pautan ke halaman yang tiada dalam bottom nav */}
+      {/* Phone: links to pages not in the bottom nav */}
       <div className="space-y-2 md:hidden">
-        <h2 className="font-medium">Lagi</h2>
+        <h2 className="font-medium">More</h2>
         <div className="flex flex-wrap gap-2">
           {navItems.filter((item) => !item.mobile).map(({ path, label, icon: Icon }) => (
             <Button key={path} variant="outline" asChild>
@@ -30,10 +30,10 @@ export function SettingsPage() {
         </div>
       </div>
       <div className="space-y-2">
-        <h2 className="font-medium">Akaun</h2>
+        <h2 className="font-medium">Account</h2>
         <p className="text-sm text-muted-foreground">{session?.user.email}</p>
         <Button variant="outline" onClick={() => signOut().catch(console.error)}>
-          Log keluar
+          Sign out
         </Button>
       </div>
     </section>

@@ -1,6 +1,8 @@
+import { useLiveQuery } from 'dexie-react-hooks'
 import { useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { fromInputValue, toInputValue } from '@/lib/date'
+import { getLists } from '@/services/list.service'
 import { updateTask } from '@/services/task.service'
 import type { Priority, Task } from '@/types/task'
 import { priorities } from './priority'
@@ -12,6 +14,8 @@ type Props = { task: Task; onClose: () => void; onError: (err: unknown) => void 
 export function TaskForm({ task, onClose, onError }: Props) {
   const [initialDue] = useState(() => toInputValue(task.due_at))
 
+  const lists = useLiveQuery(() => getLists(task.user_id), [task.user_id])
+
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
@@ -20,6 +24,7 @@ export function TaskForm({ task, onClose, onError }: Props) {
     const due = String(form.get('due'))
     try {
       await updateTask(task.id, {
+        ...(!task.parent_id && lists && { list_id: String(form.get('list')) || null }),
         title,
         description: String(form.get('description')).trim(),
         priority: Number(form.get('priority')) as Priority,
@@ -57,6 +62,19 @@ export function TaskForm({ task, onClose, onError }: Props) {
           className={`${field} py-2`}
         />
       </label>
+      {!task.parent_id && lists && (
+        <label className="block space-y-1 text-sm">
+          <span>List</span>
+          <select name="list" defaultValue={task.list_id ?? ''} className={`${field} h-10`}>
+            <option value="">Inbox</option>
+            {lists.map((l) => (
+              <option key={l.id} value={l.id}>
+                {l.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block space-y-1 text-sm">
           <span>Priority</span>

@@ -1,6 +1,15 @@
 import {
-  CalendarClock, CalendarDays, ChartColumn, House, Inbox, ListTodo,
-  NotebookText, Repeat, Settings, Sun, type LucideIcon,
+  CalendarClock,
+  CalendarDays,
+  ChartColumn,
+  House,
+  Inbox,
+  ListTodo,
+  NotebookText,
+  Repeat,
+  Settings,
+  Sun,
+  type LucideIcon,
 } from 'lucide-react'
 
 export type NavItem = {

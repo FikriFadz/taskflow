@@ -19,14 +19,16 @@ export function SettingsPage() {
       <div className="space-y-2 md:hidden">
         <h2 className="font-medium">More</h2>
         <div className="flex flex-wrap gap-2">
-          {navItems.filter((item) => !item.mobile).map(({ path, label, icon: Icon }) => (
-            <Button key={path} variant="outline" asChild>
-              <Link to={path}>
-                <Icon />
-                {label}
-              </Link>
-            </Button>
-          ))}
+          {navItems
+            .filter((item) => !item.mobile)
+            .map(({ path, label, icon: Icon }) => (
+              <Button key={path} variant="outline" asChild>
+                <Link to={path}>
+                  <Icon />
+                  {label}
+                </Link>
+              </Button>
+            ))}
         </div>
       </div>
       <div className="space-y-2">

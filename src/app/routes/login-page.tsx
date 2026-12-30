@@ -37,9 +37,19 @@ export function LoginPage() {
         </label>
         <label className="block space-y-1 text-sm">
           <span>Password</span>
-          <input name="password" type="password" autoComplete="current-password" required className={inputClass} />
+          <input
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            className={inputClass}
+          />
         </label>
-        {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+        {error && (
+          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+            {error}
+          </p>
+        )}
         <Button type="submit" className="w-full" disabled={busy}>
           {busy ? 'Signing in…' : 'Sign in'}
         </Button>

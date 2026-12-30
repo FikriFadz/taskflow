@@ -36,22 +36,24 @@ export function AppLayout() {
         aria-label="Bawah"
         className="fixed inset-x-0 bottom-0 flex border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
       >
-        {navItems.filter((item) => item.mobile).map(({ path, label, icon: Icon }) => (
-          <NavLink
-            key={path}
-            to={path}
-            end={path === '/'}
-            className={({ isActive }) =>
-              cn(
-                'flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-xs text-muted-foreground',
-                isActive && 'font-medium text-primary',
-              )
-            }
-          >
-            <Icon className="size-5" />
-            {path === '/' ? 'Home' : label}
-          </NavLink>
-        ))}
+        {navItems
+          .filter((item) => item.mobile)
+          .map(({ path, label, icon: Icon }) => (
+            <NavLink
+              key={path}
+              to={path}
+              end={path === '/'}
+              className={({ isActive }) =>
+                cn(
+                  'flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-xs text-muted-foreground',
+                  isActive && 'font-medium text-primary',
+                )
+              }
+            >
+              <Icon className="size-5" />
+              {path === '/' ? 'Home' : label}
+            </NavLink>
+          ))}
       </nav>
     </div>
   )

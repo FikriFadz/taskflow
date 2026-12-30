@@ -1,8 +1,12 @@
 import { NavLink, Outlet } from 'react-router'
+import { useAuth } from '@/app/providers/auth-context'
+import { useAutoSync } from '@/services/sync/use-sync'
 import { navItems } from '@/components/navigation/nav-items'
 import { cn } from '@/lib/utils'
 
 export function AppLayout() {
+  useAutoSync(useAuth().session!.user.id)
+
   return (
     <div className="min-h-dvh md:flex">
       <nav

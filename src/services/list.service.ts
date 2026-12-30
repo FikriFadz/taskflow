@@ -18,7 +18,8 @@ export async function createList(userId: string, name: string): Promise<TaskList
     created_at: now,
     updated_at: now,
     deleted_at: null,
-    version: 1,
+    version: 0,
+    dirty: 1,
   }
   await db.task_lists.add(list)
   return list
@@ -28,7 +29,7 @@ export async function createList(userId: string, name: string): Promise<TaskList
 export async function deleteList(id: string) {
   await db.transaction('rw', db.task_lists, db.tasks, async () => {
     const now = new Date().toISOString()
-    await db.tasks.where('list_id').equals(id).modify({ list_id: null, updated_at: now })
-    await db.task_lists.update(id, { deleted_at: now, updated_at: now })
+    await db.tasks.where('list_id').equals(id).modify({ list_id: null, updated_at: now, dirty: 1 })
+    await db.task_lists.update(id, { deleted_at: now, updated_at: now, dirty: 1 })
   })
 }

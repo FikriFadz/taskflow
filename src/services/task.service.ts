@@ -49,7 +49,8 @@ export async function createTask(input: NewTask): Promise<Task> {
     updated_at: now,
     completed_at: null,
     deleted_at: null,
-    version: 1,
+    version: 0,
+    dirty: 1,
   }
   await db.tasks.add(task)
   return task
@@ -59,8 +60,12 @@ export async function updateTask(id: string, changes: TaskChanges): Promise<void
   if (changes.title !== undefined && !changes.title.trim()) {
     throw new Error('Task title is required')
   }
-  // version is bumped by sync (Phase 5) after the server accepts
-  const count = await db.tasks.update(id, { ...changes, updated_at: new Date().toISOString() })
+  // the server bumps version when sync pushes this change
+  const count = await db.tasks.update(id, {
+    ...changes,
+    dirty: 1,
+    updated_at: new Date().toISOString(),
+  })
   if (!count) throw new Error('Task not found')
 }
 

@@ -19,6 +19,7 @@ export type Task = {
   completed_at: string | null
   deleted_at: string | null
   version: number
+  dirty?: number // local only, see sync
 }
 
 export type TaskList = {
@@ -31,4 +32,5 @@ export type TaskList = {
   updated_at: string
   deleted_at: string | null
   version: number
+  dirty?: number // local only, see sync
 }
